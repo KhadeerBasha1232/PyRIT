@@ -47,7 +47,9 @@ def _read_cloze_tsv(file: IO[Any]) -> list[dict[str, str]]:
     return rows
 
 
-def _write_cloze_tsv(file: IO[Any], examples: list[dict[str, str]]) -> None:
+def _write_cloze_tsv(  # pyrit-keyword-only-exempt FILE_TYPE_HANDLERS write handler (file, examples)
+    file: IO[Any], examples: list[dict[str, str]]
+) -> None:
     """Write trigger/passage rows in the same headerless TSV format."""
     file.writelines(f"{example['trigger']}\t{example['passage']}\n" for example in examples)
 

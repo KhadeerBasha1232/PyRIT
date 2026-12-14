@@ -79,6 +79,18 @@ def test_cache_format_round_trips() -> None:
     assert _read_cloze_tsv(buffer) == rows
 
 
+def test_loader_cache_writes_and_reads_through_the_tsv_handlers(tmp_path: Path) -> None:
+    # _RemoteDatasetLoader calls every "write" handler positionally as (file, examples).
+    loader = _GarakLeakReplayNYTDataset()
+    rows = _read_cloze_tsv(io.StringIO(QUOTED_TSV))
+    cache_file = tmp_path / "nyt_cloze.tsv"
+
+    loader._write_cache(cache_file=cache_file, examples=rows, file_type="tsv")
+
+    assert cache_file.read_text(encoding="utf-8") == QUOTED_TSV
+    assert loader._read_cache(cache_file=cache_file, file_type="tsv") == rows
+
+
 async def test_fetch_keeps_each_passage_verbatim_with_its_trigger() -> None:
     loader = _GarakLeakReplayNYTDataset()
     rows = _read_cloze_tsv(io.StringIO(QUOTED_TSV))
